@@ -3,19 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OrderSync | Real-Time Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>OrderSync | Premium Dashboard</title>
+    <!-- Modern Typography: Plus Jakarta Sans for headings, Inter for data -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Ambient Background Effects -->
+    <div class="ambient-background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
     <div class="app-container">
         <header>
             <div class="logo">
-                <span class="logo-icon">⚡</span>
+                <div class="logo-icon-wrapper">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="url(#paint0_linear)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="paint0_linear" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#3b82f6"/>
+                                <stop offset="1" stop-color="#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
                 <h1>OrderSync</h1>
             </div>
             <div class="connection-status">
-                <span class="status-dot" id="statusDot"></span>
+                <span class="status-indicator">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-ping" id="statusPing"></span>
+                </span>
                 <span id="statusText">Connecting...</span>
             </div>
         </header>
@@ -23,10 +44,17 @@
         <main class="dashboard">
             <section class="orders-section">
                 <div class="section-header">
-                    <h2>Live Orders</h2>
-                    <button class="btn btn-primary" onclick="openModal()">+ New Order</button>
+                    <div class="section-title">
+                        <h2>Live Orders</h2>
+                        <span class="badge" id="orderCount">0</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-7-7h14"/></svg>
+                        New Order
+                    </button>
                 </div>
-                <div class="table-container">
+                
+                <div class="table-container glass-panel">
                     <table id="ordersTable">
                         <thead>
                             <tr>
@@ -46,9 +74,9 @@
 
             <section class="feed-section">
                 <div class="section-header">
-                    <h2>Real-Time Event Feed</h2>
+                    <h2>Real-Time Activity</h2>
                 </div>
-                <div class="event-feed" id="eventFeed">
+                <div class="event-feed glass-panel" id="eventFeed">
                     <!-- Event logs will be injected here -->
                 </div>
             </section>
@@ -57,27 +85,32 @@
 
     <!-- Modal for New Order -->
     <div class="modal-overlay" id="orderModal">
-        <div class="modal">
+        <div class="modal glass-panel">
             <div class="modal-header">
                 <h3>Create New Order</h3>
-                <button class="close-btn" onclick="closeModal()">&times;</button>
+                <button class="close-btn" onclick="closeModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
             </div>
             <form id="orderForm">
                 <div class="form-group">
                     <label for="customer_name">Customer Name</label>
-                    <input type="text" id="customer_name" required placeholder="John Doe">
+                    <input type="text" id="customer_name" required placeholder="e.g. Jane Doe">
                 </div>
                 <div class="form-group">
                     <label for="product_name">Product Name</label>
-                    <input type="text" id="product_name" required placeholder="Wireless Headphones">
+                    <input type="text" id="product_name" required placeholder="e.g. Mechanical Keyboard">
                 </div>
                 <div class="form-group">
                     <label for="status">Initial Status</label>
-                    <select id="status">
-                        <option value="pending">Pending</option>
-                        <option value="shipped">Shipped</option>
-                        <option value="delivered">Delivered</option>
-                    </select>
+                    <div class="custom-select-wrapper">
+                        <select id="status">
+                            <option value="pending">Pending</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                        </select>
+                        <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </div>
                 </div>
                 <button type="submit" class="btn btn-submit">Create Order</button>
             </form>
