@@ -36,9 +36,19 @@ socket.on('database_change', (payload) => {
 async function fetchOrders() {
     try {
         const res = await fetch('/api/orders');
+        if (!res.ok) {
+            console.error('API Error:', await res.text());
+            orders = [];
+            return;
+        }
         orders = await res.json();
+        if (!Array.isArray(orders)) {
+            console.error('API returned non-array:', orders);
+            orders = [];
+        }
     } catch (err) {
         console.error('Failed to fetch orders:', err);
+        orders = [];
     }
 }
 
