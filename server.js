@@ -20,8 +20,8 @@ mongoose.connect(process.env.MONGODB_URI)
     .then(() => console.log('Connected to MongoDB'))
     .catch(err => {
         console.error('Failed to connect to MongoDB', err);
-        console.warn('\n!!! MAKE SURE YOU ARE CONNECTING TO A MONGODB REPLICA SET !!!');
-        console.warn('Change streams do not work on standalone MongoDB instances.\n');
+        console.warn('Ensure you are connecting to a MongoDB replica set.');
+        console.warn('Change streams require replica sets to function.');
     });
 
 // Define Order Schema
